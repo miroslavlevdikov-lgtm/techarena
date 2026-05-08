@@ -1,0 +1,109 @@
+<resources>
+    <string name="app_name">TechArena</string>
+
+    <!-- shared -->
+    <string name="price">£%1$.2f</string>
+
+    <!-- top bar titles -->
+    <string name="top_bar_home_title">TechGames Solutions</string>
+    <string name="top_bar_cart_title">Cart</string>
+    <string name="top_bar_checkout_title">Checkout</string>
+    <string name="top_bar_orders_title">My Orders</string>
+    <string name="top_bar_settings_title">Settings</string>
+    <string name="top_bar_product_details_title">Product Details</string>
+
+    <!-- bottom bar navigation item titles -->
+    <string name="bottom_bar_nav_item_home_title">Home</string>
+    <string name="bottom_bar_nav_item_cart_title">Cart</string>
+    <string name="bottom_bar_nav_item_orders_title">Orders</string>
+    <string name="bottom_bar_nav_item_settings_title">Settings</string>
+
+    <!-- onboarding screen -->
+    <string name="page_1_title">Level Up Your Setup</string>
+    <string name="page_2_title">Built for Gamers</string>
+    <string name="page_3_title">Game On</string>
+    <string name="page_1_description">Premium gaming gear, furniture &amp; accessories for the ultimate gaming experience.</string>
+    <string name="page_2_description">Ergonomic chairs, desks &amp; peripherals designed for peak performance.</string>
+    <string name="page_3_description">Everything you need to dominate — delivered to your door.</string>
+    <string name="next_button_title">Next</string>
+    <string name="start_button_title">Get Started</string>
+    <string name="skip_button_title">Skip</string>
+
+    <!-- home/products screen -->
+    <string name="products_state_empty_primary_text">No products available</string>
+    <string name="home_hero_title">Premium Gaming Gear</string>
+    <string name="home_hero_subtitle">Elevate your setup</string>
+    <string name="home_all_products_label">All Products</string>
+    <string name="home_featured_label">Featured</string>
+    <string name="home_articles_title">Setup Tips</string>
+
+    <!-- product categories -->
+    <string name="category_furniture">Furniture</string>
+    <string name="category_peripherals">Peripherals</string>
+    <string name="category_monitors">Monitors</string>
+    <string name="category_audio">Audio</string>
+    <string name="category_accessories">Accessories</string>
+    <string name="category_streaming">Streaming</string>
+    <string name="category_all">All</string>
+
+    <!-- product details screen -->
+    <string name="product_details_state_empty_primary_text">No information available for this product</string>
+    <string name="product_image_description">Product image</string>
+    <string name="button_add_to_cart_label">Add to Cart</string>
+
+    <!-- cart screen -->
+    <string name="cart_state_empty_primary_text">Nothing in your cart yet</string>
+    <string name="button_place_order_label">Proceed to Checkout • £%1$.2f</string>
+    <string name="increase_quantity_icon_description">Increase quantity</string>
+    <string name="decrease_quantity_icon_description">Decrease quantity</string>
+    <string name="delete_item_icon_description">Delete item</string>
+    <string name="cart_total_label">Total</string>
+    <string name="cart_items_label">Items</string>
+
+    <!-- orders screen -->
+    <string name="orders_state_empty_primary_text">You have no orders yet</string>
+    <string name="order_number">Order #%1$s</string>
+    <string name="order_customer">Customer: %1$s %2$s</string>
+    <string name="order_status_processing">Processing</string>
+    <string name="order_date_label">Date</string>
+    <string name="order_items_label">Items</string>
+    <string name="order_total_label">Total</string>
+
+    <!-- checkout screen -->
+    <string name="checkout_text_field_first_name">First Name</string>
+    <string name="checkout_text_field_last_name">Last Name</string>
+    <string name="checkout_text_field_email">Email Address</string>
+    <string name="checkout_text_field_phone">Phone Number</string>
+    <string name="button_confirm_order_label">Confirm Order</string>
+    <string name="checkout_your_details_label">Your Details</string>
+    <string name="checkout_order_summary_label">Order Summary</string>
+
+    <!-- checkout dialog -->
+    <string name="checkout_dialog_title">Order Confirmed!</string>
+    <string name="checkout_dialog_order_number">Order #%1$s</string>
+    <string name="checkout_dialog_processing_message">Please visit our store within 24 hours to collect your items.</string>
+    <string name="checkout_dialog_confirm_button">View My Orders</string>
+
+    <!-- settings screen -->
+    <string name="settings_screen_company_label">Company</string>
+    <string name="settings_screen_version_label">App Version</string>
+    <string name="settings_screen_customer_support_label">Customer Support</string>
+    <string name="company_name">Tech Games Solutions Limited</string>
+    <string name="app_version">1.0.0</string>
+    <string name="customer_support_link">http://techgamessolutions.info</string>
+    <string name="settings_about_label">About</string>
+
+    <!-- clear cart dialog -->
+    <string name="clear_cart_dialog_title">Clear cart?</string>
+    <string name="clear_card_dialog_text">Are you sure you want to remove all items from your cart?</string>
+    <string name="button_confirm_clear_cart_title">Confirm</string>
+    <string name="button_cancel_clear_cart_title">Cancel</string>
+
+    <!-- articles -->
+    <string name="article_1_title">How to Build the Perfect Gaming Setup</string>
+    <string name="article_1_body">Start with a quality desk and chair. Good ergonomics prevent injury during long sessions.</string>
+    <string name="article_2_title">Cable Management Tips for Gamers</string>
+    <string name="article_2_body">Use cable clips, velcro ties, and a cable box to keep your desk clean and organised.</string>
+    <string name="article_3_title">Choosing the Right Monitor for Gaming</string>
+    <string name="article_3_body">Look for high refresh rate (144Hz+), low response time (1ms), and the right panel type for your game genre.</string>
+</resources>
