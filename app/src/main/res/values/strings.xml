@@ -5,105 +5,102 @@
     <string name="price">£%1$.2f</string>
 
     <!-- top bar titles -->
-    <string name="top_bar_home_title">TechGames Solutions</string>
-    <string name="top_bar_cart_title">Cart</string>
-    <string name="top_bar_checkout_title">Checkout</string>
-    <string name="top_bar_orders_title">My Orders</string>
-    <string name="top_bar_settings_title">Settings</string>
-    <string name="top_bar_product_details_title">Product Details</string>
+    <string name="top_bar_home_title">TechArena</string>
+    <string name="top_bar_cart_title">My Loadout</string>
+    <string name="top_bar_checkout_title">Secure Checkout</string>
+    <string name="top_bar_orders_title">Battle Log</string>
+    <string name="top_bar_settings_title">Preferences</string>
+    <string name="top_bar_product_details_title">Gear Details</string>
 
     <!-- bottom bar navigation item titles -->
-    <string name="bottom_bar_nav_item_home_title">Home</string>
-    <string name="bottom_bar_nav_item_cart_title">Cart</string>
-    <string name="bottom_bar_nav_item_orders_title">Orders</string>
-    <string name="bottom_bar_nav_item_settings_title">Settings</string>
+    <string name="bottom_bar_nav_item_home_title">Arsenal</string>
+    <string name="bottom_bar_nav_item_cart_title">Loadout</string>
+    <string name="bottom_bar_nav_item_orders_title">Missions</string>
+    <string name="bottom_bar_nav_item_settings_title">Profile</string>
 
     <!-- onboarding screen -->
-    <string name="page_1_title">Level Up Your Setup</string>
-    <string name="page_2_title">Built for Gamers</string>
-    <string name="page_3_title">Game On</string>
-    <string name="page_1_description">Premium gaming gear, furniture &amp; accessories for the ultimate gaming experience.</string>
-    <string name="page_2_description">Ergonomic chairs, desks &amp; peripherals designed for peak performance.</string>
-    <string name="page_3_description">Everything you need to dominate — delivered to your door.</string>
-    <string name="next_button_title">Next</string>
-    <string name="start_button_title">Get Started</string>
+    <string name="page_1_title">Your Arena Awaits</string>
+    <string name="page_2_title">Dominate Every Match</string>
+    <string name="page_3_title">Command Your Setup</string>
+    <string name="page_4_title">Delivered Ready To Play</string>
+    <string name="page_1_description">Unlock elite gaming gear — chairs, displays and peripherals built for top-tier performance.</string>
+    <string name="page_2_description">Engineered precision hardware trusted by competitive players across every platform.</string>
+    <string name="page_3_description">Smart organisation, ambient lighting, and ergonomic furniture designed around your playstyle.</string>
+    <string name="page_4_description">Premium gear shipped fast with expert setup guides and live support from real gamers.</string>
+    <string name="next_button_title">Continue</string>
+    <string name="start_button_title">Enter The Arena</string>
     <string name="skip_button_title">Skip</string>
 
     <!-- home/products screen -->
-    <string name="products_state_empty_primary_text">No products available</string>
-    <string name="home_hero_title">Premium Gaming Gear</string>
-    <string name="home_hero_subtitle">Elevate your setup</string>
-    <string name="home_all_products_label">All Products</string>
+    <string name="products_state_empty_primary_text">No gear available right now</string>
+    <string name="home_hero_title">Elite Gaming Gear</string>
+    <string name="home_hero_subtitle">Upgrade your battlestation</string>
+    <string name="home_all_products_label">All Gear</string>
     <string name="home_featured_label">Featured</string>
-    <string name="home_articles_title">Setup Tips</string>
+    <string name="home_articles_title">Battlestation Guides</string>
 
     <!-- product categories -->
-    <string name="category_furniture">Furniture</string>
-    <string name="category_peripherals">Peripherals</string>
-    <string name="category_monitors">Monitors</string>
-    <string name="category_audio">Audio</string>
-    <string name="category_accessories">Accessories</string>
-    <string name="category_streaming">Streaming</string>
-    <string name="category_all">All</string>
+    <string name="category_furniture">Battlestations</string>
+    <string name="category_peripherals">Controls</string>
+    <string name="category_monitors">Displays</string>
+    <string name="category_audio">Sound Gear</string>
+    <string name="category_accessories">Upgrades</string>
+    <string name="category_all">All Gear</string>
 
     <!-- product details screen -->
-    <string name="product_details_state_empty_primary_text">No information available for this product</string>
-    <string name="product_image_description">Product image</string>
-    <string name="button_add_to_cart_label">Add to Cart</string>
+    <string name="product_details_state_empty_primary_text">No specs available for this item</string>
+    <string name="product_image_description">Gear preview</string>
+    <string name="button_add_to_cart_label">Add To Loadout</string>
 
     <!-- cart screen -->
-    <string name="cart_state_empty_primary_text">Nothing in your cart yet</string>
-    <string name="button_place_order_label">Proceed to Checkout • £%1$.2f</string>
+    <string name="cart_state_empty_primary_text">Your loadout is empty</string>
+    <string name="button_place_order_label">Secure Order • £%1$.2f</string>
     <string name="increase_quantity_icon_description">Increase quantity</string>
     <string name="decrease_quantity_icon_description">Decrease quantity</string>
-    <string name="delete_item_icon_description">Delete item</string>
-    <string name="cart_total_label">Total</string>
+    <string name="delete_item_icon_description">Remove item</string>
+    <string name="cart_total_label">Mission Total</string>
     <string name="cart_items_label">Items</string>
 
     <!-- orders screen -->
-    <string name="orders_state_empty_primary_text">You have no orders yet</string>
-    <string name="order_number">Order #%1$s</string>
-    <string name="order_customer">Customer: %1$s %2$s</string>
-    <string name="order_status_processing">Processing</string>
-    <string name="order_date_label">Date</string>
-    <string name="order_items_label">Items</string>
-    <string name="order_total_label">Total</string>
+    <string name="orders_state_empty_primary_text">No missions completed yet</string>
+    <string name="order_number">Mission #%1$s</string>
+    <string name="order_customer">Commander: %1$s %2$s</string>
+    <string name="order_status_processing">En Route</string>
+    <string name="order_date_label">Deployed</string>
+    <string name="order_items_label">Loadout</string>
+    <string name="order_total_label">Mission Value</string>
 
     <!-- checkout screen -->
     <string name="checkout_text_field_first_name">First Name</string>
     <string name="checkout_text_field_last_name">Last Name</string>
     <string name="checkout_text_field_email">Email Address</string>
-    <string name="checkout_text_field_phone">Phone Number</string>
-    <string name="button_confirm_order_label">Confirm Order</string>
-    <string name="checkout_your_details_label">Your Details</string>
-    <string name="checkout_order_summary_label">Order Summary</string>
+    <string name="checkout_text_field_phone">Contact Number</string>
+    <string name="button_confirm_order_label">Lock In Order</string>
+    <string name="checkout_your_details_label">Commander Details</string>
+    <string name="checkout_order_summary_label">Mission Summary</string>
 
     <!-- checkout dialog -->
-    <string name="checkout_dialog_title">Order Confirmed!</string>
-    <string name="checkout_dialog_order_number">Order #%1$s</string>
-    <string name="checkout_dialog_processing_message">Please visit our store within 24 hours to collect your items.</string>
-    <string name="checkout_dialog_confirm_button">View My Orders</string>
+    <string name="checkout_dialog_title">Mission Confirmed!</string>
+    <string name="checkout_dialog_order_number">Mission #%1$s</string>
+    <string name="checkout_dialog_processing_message">Your gear is being assembled. Collect from base within 48 hours or track delivery in Battle Log.</string>
+    <string name="checkout_dialog_confirm_button">View Battle Log</string>
 
     <!-- settings screen -->
-    <string name="settings_screen_company_label">Company</string>
-    <string name="settings_screen_version_label">App Version</string>
-    <string name="settings_screen_customer_support_label">Customer Support</string>
-    <string name="company_name">Tech Games Solutions Limited</string>
+    <string name="settings_screen_version_label">Version</string>
     <string name="app_version">1.0.0</string>
-    <string name="customer_support_link">http://techgamessolutions.info</string>
-    <string name="settings_about_label">About</string>
+    <string name="settings_about_label">About TechArena</string>
 
     <!-- clear cart dialog -->
-    <string name="clear_cart_dialog_title">Clear cart?</string>
-    <string name="clear_card_dialog_text">Are you sure you want to remove all items from your cart?</string>
-    <string name="button_confirm_clear_cart_title">Confirm</string>
-    <string name="button_cancel_clear_cart_title">Cancel</string>
+    <string name="clear_cart_dialog_title">Clear Loadout?</string>
+    <string name="clear_card_dialog_text">Remove all items from your current loadout? This cannot be undone.</string>
+    <string name="button_confirm_clear_cart_title">Clear It</string>
+    <string name="button_cancel_clear_cart_title">Keep It</string>
 
-    <!-- articles -->
-    <string name="article_1_title">How to Build the Perfect Gaming Setup</string>
-    <string name="article_1_body">Start with a quality desk and chair. Good ergonomics prevent injury during long sessions.</string>
-    <string name="article_2_title">Cable Management Tips for Gamers</string>
-    <string name="article_2_body">Use cable clips, velcro ties, and a cable box to keep your desk clean and organised.</string>
-    <string name="article_3_title">Choosing the Right Monitor for Gaming</string>
-    <string name="article_3_body">Look for high refresh rate (144Hz+), low response time (1ms), and the right panel type for your game genre.</string>
+    <!-- articles / guides -->
+    <string name="article_1_title">Building a Sub-£500 Battlestation</string>
+    <string name="article_1_body">Prioritise monitor refresh rate and chair ergonomics — these impact performance and health more than any other component.</string>
+    <string name="article_2_title">Why Desk Height Matters More Than You Think</string>
+    <string name="article_2_body">Elbow angle at 90°, screen top at eye level: two adjustments that eliminate wrist strain and neck pain in long sessions.</string>
+    <string name="article_3_title">Choosing Between 1080p 240Hz and 1440p 165Hz</string>
+    <string name="article_3_body">Competitive FPS players gain from higher refresh; RPG and simulation titles benefit more from resolution and colour depth.</string>
 </resources>

@@ -1,7 +1,7 @@
 package com.techarena.hub.ui.composable.screen.home
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -23,12 +22,15 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ShoppingCart
+import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,32 +45,36 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import com.techarena.hub.R
 import com.techarena.hub.data.model.Product
 import com.techarena.hub.data.model.ProductCategory
 import com.techarena.hub.ui.composable.shared.DataBasedContainer
 import com.techarena.hub.ui.composable.shared.DataEmptyContent
 import com.techarena.hub.ui.state.TCHARDataUiState
-import com.techarena.hub.ui.theme.GoldAccent
+import com.techarena.hub.ui.theme.CyanAccent
+import com.techarena.hub.ui.theme.NavyBase
+import com.techarena.hub.ui.theme.NavySurface
+import com.techarena.hub.ui.theme.NavySurfaceVariant
 import com.techarena.hub.ui.viewmodel.TCHARProductViewModel
 import org.koin.androidx.compose.koinViewModel
 
-private data class Article(
+private data class Guide(
     val titleRes: Int,
     val bodyRes: Int,
-    val imageRes: Int,
+    val imageUrl: String,
 )
 
-private val articles = listOf(
-    Article(R.string.article_1_title, R.string.article_1_body, R.drawable.gaming_setup),
-    Article(R.string.article_2_title, R.string.article_2_body, R.drawable.gaming_desk),
-    Article(R.string.article_3_title, R.string.article_3_body, R.drawable.gaming_monitor),
+private val guides = listOf(
+    Guide(R.string.article_1_title, R.string.article_1_body, "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800"),
+    Guide(R.string.article_2_title, R.string.article_2_body, "https://images.unsplash.com/photo-1593640408182-31c228b20b4c?w=800"),
+    Guide(R.string.article_3_title, R.string.article_3_body, "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=800"),
 )
 
 @Composable
@@ -96,7 +102,7 @@ private fun HomeContent(
 ) {
     var selectedCategory by remember { mutableStateOf<ProductCategory?>(null) }
 
-    Column(modifier = modifier.fillMaxSize().background(Color(0xFF121212))) {
+    Column(modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         DataBasedContainer(
             dataState = productsState,
             dataPopulated = {
@@ -113,6 +119,9 @@ private fun HomeContent(
                         )
                     }
                     item {
+                        ContentHeader()
+                    }
+                    item {
                         CategoryFilterChips(
                             selectedCategory = selectedCategory,
                             onCategorySelected = { cat ->
@@ -122,22 +131,23 @@ private fun HomeContent(
                     }
                     item {
                         Text(
-                            text = if (selectedCategory == null) "All Products"
+                            text = if (selectedCategory == null) stringResource(R.string.home_all_products_label)
                                    else stringResource(selectedCategory!!.titleRes),
                             style = MaterialTheme.typography.titleMedium,
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onBackground,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                         )
                     }
-                    item {
-                        ProductGrid(
-                            products = filteredProducts,
-                            onProductClick = onNavigateToProductDetails,
-                            onAddToCart = onAddProductToCart,
+                    items(filteredProducts) { product ->
+                        SmallProductCard(
+                            product = product,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                            onClick = { onNavigateToProductDetails(product.id) },
+                            onAddToCart = { onAddProductToCart(product.id) },
                         )
                     }
-                    item { ArticlesSection() }
+                    item { GuidesSection() }
                     item { Spacer(modifier = Modifier.height(16.dp)) }
                 }
             },
@@ -152,6 +162,30 @@ private fun HomeContent(
 }
 
 @Composable
+private fun ContentHeader() {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.primaryContainer)
+            .padding(horizontal = 20.dp, vertical = 14.dp),
+    ) {
+        Column {
+            Text(
+                text = stringResource(R.string.home_hero_title),
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                fontWeight = FontWeight.ExtraBold,
+            )
+            Text(
+                text = stringResource(R.string.home_hero_subtitle),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
 private fun HeroCarousel(
     products: List<Product>,
     onProductClick: (Int) -> Unit,
@@ -161,18 +195,18 @@ private fun HeroCarousel(
     Column {
         HorizontalPager(
             state = pagerState,
-            modifier = Modifier.fillMaxWidth().height(220.dp),
+            modifier = Modifier.fillMaxWidth().height(240.dp),
         ) { page ->
             val product = products[page]
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 8.dp)
-                    .clip(RoundedCornerShape(16.dp))
+                    .padding(horizontal = 12.dp, vertical = 8.dp)
+                    .clip(RoundedCornerShape(20.dp))
                     .clickable { onProductClick(product.id) }
             ) {
-                Image(
-                    painter = painterResource(id = product.imageRes),
+                AsyncImage(
+                    model = product.imageUrl,
                     contentDescription = product.title,
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop,
@@ -182,33 +216,43 @@ private fun HeroCarousel(
                         .fillMaxSize()
                         .background(
                             Brush.verticalGradient(
-                                colors = listOf(Color.Transparent, Color(0xDD121212)),
-                                startY = 100f,
+                                colors = listOf(Color.Transparent, NavyBase.copy(alpha = 0.92f)),
+                                startY = 80f,
                             )
                         )
                 )
                 Column(
                     modifier = Modifier.align(Alignment.BottomStart).padding(16.dp),
                 ) {
-                    Text(text = product.title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                    Text(text = "£${"%.2f".format(product.price)}", color = GoldAccent, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    Text(
+                        text = product.title,
+                        color = Color.White,
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 18.sp,
+                    )
+                    Text(
+                        text = "£${"%.2f".format(product.price)}",
+                        color = CyanAccent,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 16.sp,
+                    )
                 }
             }
         }
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.Center, modifier = Modifier.fillMaxWidth()) {
             repeat(products.size) { index ->
                 val isSelected = pagerState.currentPage == index
                 Box(
                     modifier = Modifier
-                        .padding(horizontal = 4.dp)
-                        .size(if (isSelected) 20.dp else 8.dp, 8.dp)
-                        .clip(if (isSelected) RoundedCornerShape(4.dp) else CircleShape)
-                        .background(if (isSelected) GoldAccent else Color(0xFF3A3A3A))
+                        .padding(horizontal = 3.dp)
+                        .size(if (isSelected) 24.dp else 8.dp, 6.dp)
+                        .clip(RoundedCornerShape(3.dp))
+                        .background(if (isSelected) CyanAccent else NavySurfaceVariant)
                 )
             }
         }
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(4.dp))
     }
 }
 
@@ -218,7 +262,7 @@ private fun CategoryFilterChips(
     onCategorySelected: (ProductCategory) -> Unit,
 ) {
     LazyRow(
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         items(ProductCategory.entries) { category ->
@@ -228,16 +272,16 @@ private fun CategoryFilterChips(
                 onClick = { onCategorySelected(category) },
                 label = { Text(text = stringResource(category.titleRes), fontSize = 13.sp) },
                 colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = GoldAccent,
-                    selectedLabelColor = Color(0xFF121212),
-                    containerColor = Color(0xFF1E1E1E),
-                    labelColor = Color(0xFFB0B0B0),
+                    selectedContainerColor = CyanAccent,
+                    selectedLabelColor = NavyBase,
+                    containerColor = NavySurface,
+                    labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
                 border = FilterChipDefaults.filterChipBorder(
                     enabled = true,
                     selected = isSelected,
-                    borderColor = Color(0xFF3A3A3A),
-                    selectedBorderColor = GoldAccent,
+                    borderColor = MaterialTheme.colorScheme.outline,
+                    selectedBorderColor = CyanAccent,
                 ),
             )
         }
@@ -245,66 +289,87 @@ private fun CategoryFilterChips(
 }
 
 @Composable
-private fun ProductGrid(
-    products: List<Product>,
-    onProductClick: (Int) -> Unit,
-    onAddToCart: (Int) -> Unit,
-) {
-    Column(
-        modifier = Modifier.padding(horizontal = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        products.chunked(2).forEach { rowProducts ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                rowProducts.forEach { product ->
-                    ProductCard(
-                        product = product,
-                        modifier = Modifier.weight(1f),
-                        onClick = { onProductClick(product.id) },
-                        onAddToCart = { onAddToCart(product.id) },
-                    )
-                }
-                if (rowProducts.size == 1) Spacer(modifier = Modifier.weight(1f))
-            }
-        }
-    }
-}
-
-@Composable
-private fun ProductCard(
+private fun SmallProductCard(
     product: Product,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
     onAddToCart: () -> Unit,
 ) {
-    Card(
-        modifier = modifier.clickable(onClick = onClick),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF1E1E1E)),
-        shape = RoundedCornerShape(12.dp),
+    ElevatedCard(
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
+        colors = CardDefaults.elevatedCardColors(containerColor = NavySurface),
+        shape = RoundedCornerShape(16.dp),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 4.dp),
     ) {
-        Column {
-            Image(
-                painter = painterResource(id = product.imageRes),
-                contentDescription = product.title,
-                modifier = Modifier.fillMaxWidth().aspectRatio(1.4f).clip(RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)),
-                contentScale = ContentScale.Crop,
-            )
-            Column(modifier = Modifier.padding(10.dp)) {
-                Text(text = product.title, style = MaterialTheme.typography.bodyMedium, color = Color.White, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(text = "£${"%.2f".format(product.price)}", style = MaterialTheme.typography.titleSmall, color = GoldAccent, fontWeight = FontWeight.Bold)
-                Spacer(modifier = Modifier.height(8.dp))
-                Button(
-                    onClick = onAddToCart,
-                    modifier = Modifier.fillMaxWidth().height(36.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = GoldAccent, contentColor = Color(0xFF121212)),
-                    shape = RoundedCornerShape(8.dp),
-                    contentPadding = PaddingValues(horizontal = 8.dp),
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box {
+                AsyncImage(
+                    model = product.imageUrl,
+                    contentDescription = product.title,
+                    modifier = Modifier
+                        .size(88.dp)
+                        .clip(RoundedCornerShape(12.dp)),
+                    contentScale = ContentScale.Crop,
+                )
+                Box(
+                    modifier = Modifier
+                        .size(4.dp, 88.dp)
+                        .background(CyanAccent)
+                        .align(Alignment.CenterStart)
+                )
+            }
+            Spacer(modifier = Modifier.width(14.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(product.category.titleRes),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = CyanAccent,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = product.title,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(text = "Add to Cart", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text(
+                        text = "£${"%.2f".format(product.price)}",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = CyanAccent,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    FilledTonalButton(
+                        onClick = onAddToCart,
+                        modifier = Modifier.height(32.dp),
+                        colors = ButtonDefaults.filledTonalButtonColors(
+                            containerColor = CyanAccent,
+                            contentColor = NavyBase,
+                        ),
+                        shape = RoundedCornerShape(50),
+                        contentPadding = PaddingValues(horizontal = 12.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.ShoppingCart,
+                            contentDescription = null,
+                            modifier = Modifier.size(14.dp),
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(text = "Add", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
                 }
             }
         }
@@ -312,12 +377,12 @@ private fun ProductCard(
 }
 
 @Composable
-private fun ArticlesSection() {
-    Column(modifier = Modifier.padding(top = 16.dp)) {
+private fun GuidesSection() {
+    Column(modifier = Modifier.padding(top = 20.dp)) {
         Text(
             text = stringResource(R.string.home_articles_title),
             style = MaterialTheme.typography.titleMedium,
-            color = Color.White,
+            color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         )
@@ -325,31 +390,51 @@ private fun ArticlesSection() {
             contentPadding = PaddingValues(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            items(articles) { article ->
-                ArticleCard(article = article)
+            items(guides) { guide ->
+                GuideCard(guide = guide)
             }
         }
     }
 }
 
 @Composable
-private fun ArticleCard(article: Article) {
-    Card(
-        modifier = Modifier.width(240.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF1E1E1E)),
-        shape = RoundedCornerShape(12.dp),
+private fun GuideCard(guide: Guide) {
+    ElevatedCard(
+        modifier = Modifier.width(260.dp),
+        colors = CardDefaults.elevatedCardColors(containerColor = NavySurface),
+        shape = RoundedCornerShape(16.dp),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 3.dp),
     ) {
         Column {
-            Image(
-                painter = painterResource(id = article.imageRes),
+            AsyncImage(
+                model = guide.imageUrl,
                 contentDescription = null,
-                modifier = Modifier.fillMaxWidth().height(120.dp),
+                modifier = Modifier.fillMaxWidth().height(130.dp).clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)),
                 contentScale = ContentScale.Crop,
             )
-            Column(modifier = Modifier.padding(12.dp)) {
-                Text(text = stringResource(article.titleRes), style = MaterialTheme.typography.bodyMedium, color = GoldAccent, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(text = stringResource(article.bodyRes), style = MaterialTheme.typography.bodySmall, color = Color(0xFFB0B0B0), maxLines = 3, overflow = TextOverflow.Ellipsis)
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(3.dp)
+                    .background(CyanAccent)
+            )
+            Column(modifier = Modifier.padding(14.dp)) {
+                Text(
+                    text = stringResource(guide.titleRes),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = CyanAccent,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = stringResource(guide.bodyRes),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }

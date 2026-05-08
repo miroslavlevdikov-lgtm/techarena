@@ -1,8 +1,6 @@
 package com.techarena.hub.ui.composable.screen.onboarding
 
-import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,13 +12,21 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.DirectionsRun
+import androidx.compose.material.icons.rounded.LocalShipping
+import androidx.compose.material.icons.rounded.VideogameAsset
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -32,40 +38,59 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import kotlinx.coroutines.launch
 import com.techarena.hub.R
-import com.techarena.hub.ui.theme.GoldAccent
+import com.techarena.hub.ui.theme.CyanAccent
+import com.techarena.hub.ui.theme.NavyBase
+import com.techarena.hub.ui.theme.NavySurface
+import com.techarena.hub.ui.theme.NavySurfaceVariant
 import com.techarena.hub.ui.viewmodel.TCHAROnboardingViewModel
 import org.koin.androidx.compose.koinViewModel
 
-data class OnboardingContent(
+private data class OnboardingContent(
     @field:StringRes val titleRes: Int,
     @field:StringRes val descriptionRes: Int,
-    @field:DrawableRes val imageRes: Int
+    val imageUrl: String,
+    val icon: ImageVector,
+    val accentColor: Color,
 )
 
-private val onboardingPagesContent = listOf(
+private val onboardingPages = listOf(
     OnboardingContent(
         titleRes = R.string.page_1_title,
         descriptionRes = R.string.page_1_description,
-        imageRes = R.drawable.gaming_setup,
+        imageUrl = "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800",
+        icon = Icons.Rounded.VideogameAsset,
+        accentColor = Color(0xFF00E5FF),
     ),
     OnboardingContent(
         titleRes = R.string.page_2_title,
         descriptionRes = R.string.page_2_description,
-        imageRes = R.drawable.gaming_chair,
+        imageUrl = "https://images.unsplash.com/photo-1563191911-e65bf04f39fc?w=800",
+        icon = Icons.Rounded.Bolt,
+        accentColor = Color(0xFF43E97B),
     ),
     OnboardingContent(
         titleRes = R.string.page_3_title,
         descriptionRes = R.string.page_3_description,
-        imageRes = R.drawable.gaming_accessories,
+        imageUrl = "https://images.unsplash.com/photo-1593640408182-31c228b20b4c?w=800",
+        icon = Icons.Rounded.DirectionsRun,
+        accentColor = Color(0xFFFFB347),
+    ),
+    OnboardingContent(
+        titleRes = R.string.page_4_title,
+        descriptionRes = R.string.page_4_description,
+        imageUrl = "https://images.unsplash.com/photo-1598550476439-6847ef8edd7d?w=800",
+        icon = Icons.Rounded.LocalShipping,
+        accentColor = Color(0xFFE040FB),
     ),
 )
 
@@ -94,83 +119,100 @@ private fun OnboardingContent(
     modifier: Modifier = Modifier,
     onGetStarted: () -> Unit,
 ) {
-    val pagerState = rememberPagerState(pageCount = { onboardingPagesContent.size })
+    val pagerState = rememberPagerState(pageCount = { onboardingPages.size })
     val scope = rememberCoroutineScope()
+    val isLastPage = pagerState.currentPage == onboardingPages.size - 1
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFF121212))
+            .background(NavyBase),
     ) {
         HorizontalPager(
             state = pagerState,
             modifier = Modifier.fillMaxSize(),
         ) { page ->
-            val content = onboardingPagesContent[page]
-            OnboardingPage(content = content)
+            OnboardingPage(content = onboardingPages[page])
         }
 
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .padding(horizontal = 24.dp, vertical = 48.dp),
+                .padding(horizontal = 28.dp, vertical = 44.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.padding(bottom = 32.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                modifier = Modifier.padding(bottom = 28.dp),
             ) {
-                repeat(onboardingPagesContent.size) { index ->
+                repeat(onboardingPages.size) { index ->
                     val isSelected = pagerState.currentPage == index
+                    val pageColor = onboardingPages[index].accentColor
                     Box(
                         modifier = Modifier
-                            .size(if (isSelected) 24.dp else 8.dp, 8.dp)
-                            .clip(if (isSelected) RoundedCornerShape(4.dp) else CircleShape)
-                            .background(if (isSelected) GoldAccent else Color(0xFF3A3A3A))
+                            .size(if (isSelected) 28.dp else 8.dp, 8.dp)
+                            .clip(CircleShape)
+                            .background(if (isSelected) pageColor else NavySurfaceVariant)
                     )
                 }
             }
 
-            if (pagerState.currentPage == onboardingPagesContent.size - 1) {
+            if (isLastPage) {
                 Button(
                     onClick = onGetStarted,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(56.dp),
+                    modifier = Modifier.fillMaxWidth().height(56.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = GoldAccent,
-                        contentColor = Color(0xFF121212),
+                        containerColor = CyanAccent,
+                        contentColor = NavyBase,
                     ),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(50),
                 ) {
                     Text(
                         text = stringResource(R.string.start_button_title),
                         fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = 1.5.sp,
                     )
                 }
             } else {
-                Button(
-                    onClick = {
-                        scope.launch {
-                            pagerState.animateScrollToPage(pagerState.currentPage + 1)
-                        }
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(56.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = GoldAccent,
-                        contentColor = Color(0xFF121212),
-                    ),
-                    shape = RoundedCornerShape(12.dp),
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Text(
-                        text = stringResource(R.string.next_button_title),
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
+                    OutlinedButton(
+                        onClick = onGetStarted,
+                        modifier = Modifier.weight(1f).height(56.dp),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        ),
+                        shape = RoundedCornerShape(50),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.skip_button_title),
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Medium,
+                        )
+                    }
+                    Button(
+                        onClick = {
+                            scope.launch {
+                                pagerState.animateScrollToPage(pagerState.currentPage + 1)
+                            }
+                        },
+                        modifier = Modifier.weight(2f).height(56.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = CyanAccent,
+                            contentColor = NavyBase,
+                        ),
+                        shape = RoundedCornerShape(50),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.next_button_title),
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
                 }
             }
         }
@@ -180,8 +222,8 @@ private fun OnboardingContent(
 @Composable
 private fun OnboardingPage(content: OnboardingContent) {
     Box(modifier = Modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(id = content.imageRes),
+        AsyncImage(
+            model = content.imageUrl,
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop,
@@ -191,13 +233,13 @@ private fun OnboardingPage(content: OnboardingContent) {
             modifier = Modifier
                 .fillMaxSize()
                 .background(
-                    brush = Brush.verticalGradient(
+                    Brush.verticalGradient(
                         colors = listOf(
-                            Color.Transparent,
-                            Color(0xCC121212),
-                            Color(0xFF121212),
+                            NavyBase.copy(alpha = 0.3f),
+                            NavyBase.copy(alpha = 0.85f),
+                            NavyBase,
                         ),
-                        startY = 300f,
+                        startY = 200f,
                     )
                 )
         )
@@ -206,21 +248,37 @@ private fun OnboardingPage(content: OnboardingContent) {
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .padding(horizontal = 32.dp, vertical = 180.dp),
+                .padding(horizontal = 32.dp, vertical = 200.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            Box(
+                modifier = Modifier
+                    .size(64.dp)
+                    .clip(CircleShape)
+                    .background(content.accentColor.copy(alpha = 0.15f))
+                    .padding(16.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = content.icon,
+                    contentDescription = null,
+                    tint = content.accentColor,
+                    modifier = Modifier.size(32.dp),
+                )
+            }
+            Spacer(modifier = Modifier.height(16.dp))
             Text(
                 text = stringResource(content.titleRes),
                 style = MaterialTheme.typography.headlineLarge,
-                color = GoldAccent,
-                fontWeight = FontWeight.Bold,
+                color = content.accentColor,
+                fontWeight = FontWeight.ExtraBold,
                 textAlign = TextAlign.Center,
             )
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(14.dp))
             Text(
                 text = stringResource(content.descriptionRes),
                 style = MaterialTheme.typography.bodyLarge,
-                color = Color(0xFFB0B0B0),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
         }

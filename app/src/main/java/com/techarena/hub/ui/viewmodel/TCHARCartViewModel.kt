@@ -45,7 +45,7 @@ class TCHARCartViewModel(
                             productTitle = product.title,
                             productPrice = product.price,
                             quantity = cartItem.quantity,
-                            productImageRes = product.imageRes,
+                            productImageUrl = product.imageUrl,
                         )
                     }
                 }

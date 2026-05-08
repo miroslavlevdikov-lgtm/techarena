@@ -26,7 +26,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusManager
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -38,7 +37,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.techarena.hub.R
 import com.techarena.hub.data.entity.TCHAROrderEntity
 import com.techarena.hub.ui.state.TCHARDataUiState
-import com.techarena.hub.ui.theme.GoldAccent
+import com.techarena.hub.ui.theme.CyanAccent
+import com.techarena.hub.ui.theme.NavyBase
+import com.techarena.hub.ui.theme.NavySurface
+import com.techarena.hub.ui.theme.NavySurfaceVariant
 import com.techarena.hub.ui.viewmodel.TCHARCheckoutViewModel
 import org.koin.androidx.compose.koinViewModel
 
@@ -99,7 +101,7 @@ private fun CheckoutContent(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFF121212))
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -111,8 +113,8 @@ private fun CheckoutContent(
             Text(
                 text = stringResource(R.string.checkout_your_details_label),
                 style = MaterialTheme.typography.headlineSmall,
-                color = GoldAccent,
-                fontWeight = FontWeight.Bold,
+                color = CyanAccent,
+                fontWeight = FontWeight.ExtraBold,
             )
 
             CheckoutTextField(
@@ -165,16 +167,14 @@ private fun CheckoutContent(
             Button(
                 onClick = onPlaceOrderButtonClick,
                 enabled = isButtonEnabled,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(56.dp),
+                modifier = Modifier.fillMaxWidth().height(56.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = GoldAccent,
-                    contentColor = Color(0xFF121212),
-                    disabledContainerColor = Color(0xFF3A3A3A),
-                    disabledContentColor = Color(0xFF808080),
+                    containerColor = CyanAccent,
+                    contentColor = NavyBase,
+                    disabledContainerColor = NavySurfaceVariant,
+                    disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(50),
             ) {
                 Text(
                     text = stringResource(R.string.button_confirm_order_label),
@@ -212,16 +212,17 @@ fun CheckoutTextField(
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
         singleLine = true,
+        shape = RoundedCornerShape(14.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedContainerColor = Color(0xFF1E1E1E),
-            unfocusedContainerColor = Color(0xFF1E1E1E),
-            focusedTextColor = Color.White,
-            unfocusedTextColor = Color.White,
-            focusedBorderColor = GoldAccent,
-            unfocusedBorderColor = Color(0xFF3A3A3A),
-            focusedLabelColor = GoldAccent,
-            unfocusedLabelColor = Color(0xFF808080),
-            cursorColor = GoldAccent,
+            focusedContainerColor = NavySurface,
+            unfocusedContainerColor = NavySurface,
+            focusedTextColor = MaterialTheme.colorScheme.onSurface,
+            unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+            focusedBorderColor = CyanAccent,
+            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+            focusedLabelColor = CyanAccent,
+            unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            cursorColor = CyanAccent,
             errorBorderColor = MaterialTheme.colorScheme.error,
         ),
     )

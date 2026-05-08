@@ -9,5 +9,4 @@ enum class ProductCategory(@field:StringRes val titleRes: Int) {
     MONITORS(R.string.category_monitors),
     AUDIO(R.string.category_audio),
     ACCESSORIES(R.string.category_accessories),
-    STREAMING(R.string.category_streaming),
 }
